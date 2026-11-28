@@ -1,0 +1,39 @@
+[2026-11-19 10:14:02,113]  INFO {org.wso2.carbon.core.internal.CarbonCoreActivator} - Starting WSO2 Carbon...
+[2026-11-19 10:14:02,118]  INFO {org.wso2.carbon.core.internal.CarbonCoreActivator} - Operating System : Linux, amd64
+[2026-11-19 10:14:02,119]  INFO {org.wso2.carbon.core.internal.CarbonCoreActivator} - Java Home        : /usr/lib/jvm/java-21
+[2026-11-19 10:14:09,447]  INFO {org.wso2.carbon.user.core.ldap.ReadWriteLDAPUserStoreManager} - LDAP connection created successfully in read-write mode
+[2026-11-19 10:14:15,902]  INFO {org.wso2.carbon.identity.oauth2.internal.OAuth2ServiceComponent} - Identity OAuth bundle is activated
+[2026-11-19 10:14:21,330]  INFO {org.wso2.carbon.core.init.CarbonServerManager} - Repository       : /opt/wso2is/repository/deployment/server/
+[2026-11-19 10:14:24,871]  INFO {org.wso2.carbon.core.transports.http.HttpsTransportListener} - HTTPS port       : 9443
+[2026-11-19 10:14:24,875]  INFO {org.wso2.carbon.core.internal.StartupFinalizerServiceComponent} - Server           :  WSO2 Identity Server-7.1.0
+[2026-11-19 10:14:24,876]  INFO {org.wso2.carbon.core.internal.StartupFinalizerServiceComponent} - WSO2 Carbon started in 23 sec
+[2026-11-19 10:31:47,205]  INFO {org.wso2.carbon.identity.application.mgt.ApplicationManagementServiceImpl} - Application 'orders-portal' updated by [REDACTED]
+[2026-11-19 10:31:47,219]  WARN {org.wso2.carbon.identity.claim.metadata.mgt.ClaimMetadataManagementServiceImpl} - Local claim 'http://wso2.org/claims/department' is mapped in application 'orders-portal' but has no attribute mapping in the PRIMARY user store
+[2026-11-19 10:32:05,661]  INFO {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Grant type: authorization_code, client: [CLIENT_ID]
+[2026-11-19 10:32:05,702] ERROR {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Error occurred while issuing the access token for client: [CLIENT_ID]
+org.wso2.carbon.identity.oauth2.IdentityOAuth2Exception: Error while building ID token
+	at org.wso2.carbon.identity.openidconnect.DefaultIDTokenBuilder.buildIDToken(DefaultIDTokenBuilder.java:214)
+	at org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer.addIdToken(AccessTokenIssuer.java:1043)
+	at org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer.issue(AccessTokenIssuer.java:412)
+	at org.wso2.carbon.identity.oauth2.OAuth2Service.issueAccessToken(OAuth2Service.java:331)
+	at org.wso2.carbon.identity.oauth.endpoint.token.OAuth2TokenEndpoint.issueAccessToken(OAuth2TokenEndpoint.java:285)
+	at org.wso2.carbon.identity.oauth.endpoint.token.OAuth2TokenEndpoint.issueAccessToken(OAuth2TokenEndpoint.java:139)
+Caused by: org.wso2.carbon.identity.oauth2.IdentityOAuth2Exception: Error while retrieving claims for user
+	at org.wso2.carbon.identity.openidconnect.DefaultOIDCClaimsCallbackHandler.getClaimsFromUserStore(DefaultOIDCClaimsCallbackHandler.java:598)
+	at org.wso2.carbon.identity.openidconnect.DefaultOIDCClaimsCallbackHandler.handleCustomClaims(DefaultOIDCClaimsCallbackHandler.java:142)
+	at org.wso2.carbon.identity.openidconnect.DefaultIDTokenBuilder.buildIDToken(DefaultIDTokenBuilder.java:198)
+	... 5 more
+Caused by: java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "attributeName" is null
+	at org.wso2.carbon.user.core.common.AbstractUserStoreManager.getUserClaimValues(AbstractUserStoreManager.java:2741)
+	at org.wso2.carbon.identity.openidconnect.DefaultOIDCClaimsCallbackHandler.getClaimsFromUserStore(DefaultOIDCClaimsCallbackHandler.java:571)
+	... 7 more
+[2026-11-19 10:32:05,709]  INFO {org.wso2.carbon.identity.oauth.endpoint.token.OAuth2TokenEndpoint} - Returning error response: server_error
+[2026-11-19 10:32:41,018]  INFO {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Grant type: client_credentials, client: [CLIENT_ID_2]
+[2026-11-19 10:32:41,055]  INFO {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Access token issued for client: [CLIENT_ID_2]
+[2026-11-19 10:33:12,447]  INFO {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Grant type: authorization_code, client: [CLIENT_ID]
+[2026-11-19 10:33:12,488] ERROR {org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer} - Error occurred while issuing the access token for client: [CLIENT_ID]
+org.wso2.carbon.identity.oauth2.IdentityOAuth2Exception: Error while building ID token
+	at org.wso2.carbon.identity.openidconnect.DefaultIDTokenBuilder.buildIDToken(DefaultIDTokenBuilder.java:214)
+	at org.wso2.carbon.identity.oauth2.token.AccessTokenIssuer.addIdToken(AccessTokenIssuer.java:1043)
+	... 4 more
+[2026-11-19 10:33:12,491]  INFO {org.wso2.carbon.identity.oauth.endpoint.token.OAuth2TokenEndpoint} - Returning error response: server_error
