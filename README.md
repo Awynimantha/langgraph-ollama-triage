@@ -109,7 +109,7 @@ All settings come from environment variables (or a `.env` file). See [`.env.exam
 | Variable | Default | Description |
 |---|---|---|
 | `LLM_PROVIDER` | `groq` | `groq` or `ollama` |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | Model name for the provider (must support tool calling). Check [Groq models](https://console.groq.com/docs/models) for current IDs |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | Model name for the provider (must support tool calling). Check [Groq models](https://console.groq.com/docs/models) for current IDs |
 | `LLM_TEMPERATURE` | `0` | Keep low for consistent analysis |
 | `GROQ_API_KEY` | — | Groq API key. Required when `LLM_PROVIDER=groq`. **Never commit it** — keep it in `.env` only |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server URL. Used only when `LLM_PROVIDER=ollama` |
