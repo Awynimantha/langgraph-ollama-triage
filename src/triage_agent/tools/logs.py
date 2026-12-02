@@ -4,7 +4,7 @@ from pathlib import Path
 from langchain_core.tools import tool
 
 
-@tool
+@tool(parse_docstring=True)
 def grep_log(path: str, pattern: str, max_matches: int = 20) -> str:
     """Search a log file for lines matching a regex.
 
